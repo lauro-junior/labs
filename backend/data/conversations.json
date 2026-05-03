@@ -1,0 +1,54 @@
+[
+  {
+    "phone": "5517996802528",
+    "contactName": "Lauro Junior",
+    "messages": [
+      {
+        "id": "wamid.HBgNNTUxNzk5NjgwMjUyOBUCABEYEjgxN0U4MUQxRjU4MDcxMkYwRAA=",
+        "from": "5517996802528",
+        "contactName": "5517996802528",
+        "body": "historico agora salvo em disco",
+        "timestamp": 1777781209066,
+        "direction": "outbound",
+        "status": "read"
+      },
+      {
+        "id": "wamid.HBgNNTUxNzk5NjgwMjUyOBUCABEYEkY5RTU4RUUxN0IzNEVCMEY4RAA=",
+        "from": "5517996802528",
+        "contactName": "5517996802528",
+        "body": "perdeu a parte do numero denvo",
+        "timestamp": 1777781278592,
+        "direction": "outbound",
+        "status": "read"
+      },
+      {
+        "id": "wamid.HBgNNTUxNzk5NjgwMjUyOBUCABIYIEFDNUZFRDUxRkIwOEUzNDhGNjdEM0I0QjRFODU3ODA4AA==",
+        "from": "5517996802528",
+        "contactName": "Lauro Junior",
+        "body": "Teste",
+        "timestamp": 1777781300000,
+        "direction": "inbound"
+      },
+      {
+        "id": "wamid.HBgNNTUxNzk5NjgwMjUyOBUCABIYIEFDMUEyQ0VBOTc5ODhBRDIzNkY2OEZFOTU1RDdEQkE3AA==",
+        "from": "5517996802528",
+        "contactName": "Lauro Junior",
+        "body": "🙏🏻",
+        "timestamp": 1777781308000,
+        "direction": "inbound"
+      },
+      {
+        "id": "wamid.HBgNNTUxNzk5NjgwMjUyOBUCABEYEjkyMDk5MzhGMUZERTc0NzY2RgA=",
+        "from": "5517996802528",
+        "contactName": "Lauro Junior",
+        "body": "vamos ver se agora vai grarar historico",
+        "timestamp": 1777781498412,
+        "direction": "outbound",
+        "status": "delivered"
+      }
+    ],
+    "updatedAt": 1777781498412,
+    "unreadCount": 0,
+    "archived": false
+  }
+]

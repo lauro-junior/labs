@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($env:PATH = [System.Environment]::GetEnvironmentVariable\\(\"PATH\", \"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"PATH\", \"User\"\\); ngrok config add-authtoken 30pKMISthw3ZDM6s3HAdBC1vRTg_qQcmqJBKYLNdFpbFT5Qn)"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary: #5D8083;
+  --primary-light: #B2C5D4;
+  --accent: #C5CD45;
+  --accent-dark: #a8b538;
+  --bg: #1b2c2e;
+  --surface: #243637;
+  --sidebar-bg: #172425;
+  --text: #deeaec;
+  --text-muted: #7a9ea2;
+  --border: rgba(255,255,255,0.08);
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  overflow: hidden;
+}
+
+#root { height: 100vh; display: flex; }
