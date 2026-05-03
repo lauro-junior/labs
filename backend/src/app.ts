@@ -6,7 +6,7 @@ import webhookRoutes from './routes/webhook';
 
 dotenv.config();
 
-const app = Fastify({ logger: true });
+const app = Fastify({ logger: true, bodyLimit: 25 * 1024 * 1024 }); // 25 MB para uploads de mídia
 
 app.register(cors, { origin: true });
 app.register(whatsappRoutes, { prefix: '/api' });

@@ -3,6 +3,8 @@ import path from 'path';
 
 export type MessageStatus = 'sent' | 'delivered' | 'read';
 
+export type MediaType = 'audio' | 'image' | 'document' | 'video';
+
 export interface Message {
   id: string;
   from: string;
@@ -11,6 +13,9 @@ export interface Message {
   timestamp: number;
   direction: 'inbound' | 'outbound';
   status?: MessageStatus;
+  mediaType?: MediaType;
+  mediaId?: string;
+  filename?: string;
 }
 
 export interface Conversation {
@@ -64,7 +69,7 @@ export function upsertMessage(msg: Message) {
   saveToDisk();
 }
 
-export function addOutbound(to: string, body: string, id: string) {
+export function addOutbound(to: string, body: string, id: string, mediaType?: MediaType, mediaId?: string, filename?: string) {
   const conv = conversations.get(to) ?? {
     phone: to,
     contactName: to,
@@ -73,7 +78,7 @@ export function addOutbound(to: string, body: string, id: string) {
     unreadCount: 0,
   };
 
-  conv.messages.push({
+  const msg: Message = {
     id,
     from: to,
     contactName: conv.contactName,
@@ -81,7 +86,11 @@ export function addOutbound(to: string, body: string, id: string) {
     timestamp: Date.now(),
     direction: 'outbound',
     status: 'sent',
-  });
+  };
+  if (mediaType) msg.mediaType = mediaType;
+  if (mediaId) msg.mediaId = mediaId;
+  if (filename) msg.filename = filename;
+  conv.messages.push(msg);
   conv.updatedAt = Date.now();
   conversations.set(to, conv);
   saveToDisk();
@@ -126,4 +135,22 @@ export function getConversations(): Conversation[] {
 
 export function getConversation(phone: string): Conversation | undefined {
   return conversations.get(phone);
+}
+
+export function startConversation(phone: string, contactName?: string) {
+  const existing = conversations.get(phone);
+  if (!existing) {
+    conversations.set(phone, {
+      phone,
+      contactName: contactName || phone,
+      messages: [],
+      updatedAt: Date.now(),
+      unreadCount: 0,
+    });
+  } else if (existing.archived) {
+    existing.archived = false;
+    existing.updatedAt = Date.now();
+  }
+  saveToDisk();
+  return conversations.get(phone)!;
 }

@@ -277,27 +277,259 @@
 }
 
 .attach-opt {
-  display: flex; align-items: center; gap: 10px;
-  padding: 9px 14px; border-radius: 10px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 12px; border-radius: 10px;
   background: none; border: none; cursor: pointer;
-  font-family: 'Nunito', sans-serif; font-size: 14px;
+  font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 600;
   color: var(--text); text-align: left;
   transition: background 0.15s;
+  white-space: nowrap;
 }
-.attach-opt:hover { background: rgba(197,205,69,0.12); }
-.attach-icon { font-size: 18px; }
+.attach-opt:hover { background: rgba(255,255,255,0.06); }
+[data-theme="light"] .attach-opt:hover { background: rgba(0,0,0,0.05); }
+
+.attach-icon-wrap {
+  width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s;
+}
+.attach-icon-image  { background: rgba(93,128,131,0.18); color: var(--primary); }
+.attach-icon-audio  { background: rgba(93,128,131,0.18); color: var(--primary); }
+.attach-icon-doc    { background: rgba(93,128,131,0.18); color: var(--primary); }
+
+.attach-opt:hover .attach-icon-image,
+.attach-opt:hover .attach-icon-audio,
+.attach-opt:hover .attach-icon-doc {
+  background: rgba(197,205,69,0.18);
+  color: var(--accent);
+}
+
+/* ─── MIC BUTTON ─── */
+.mic-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.mic-btn {
+  width: 44px; height: 44px; border-radius: 12px; border: none;
+  background: none; color: var(--text-muted);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; flex-shrink: 0;
+  transition: background 0.2s, color 0.2s, transform 0.1s;
+}
+.mic-btn:hover { background: rgba(197,205,69,0.12); color: var(--accent); }
+
+.mic-btn.mic-recording {
+  background: rgba(220, 38, 38, 0.15);
+  color: #dc2626;
+  animation: mic-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35); }
+  50%       { box-shadow: 0 0 0 7px rgba(220, 38, 38, 0); }
+}
+
+.mic-timer {
+  font-size: 13px;
+  font-weight: 700;
+  color: #dc2626;
+  font-variant-numeric: tabular-nums;
+  min-width: 38px;
+  text-align: right;
+}
+
+/* ─── CUSTOM AUDIO PLAYER ─── */
+.audio-player-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 220px;
+  max-width: 300px;
+}
+
+.audio-play-btn {
+  width: 32px; height: 32px; border-radius: 50%; border: none;
+  background: rgba(255,255,255,0.18); color: var(--text);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; flex-shrink: 0; transition: background 0.15s;
+}
+.audio-player-wrap.outbound .audio-play-btn {
+  background: rgba(44,59,61,0.25); color: #2c3b3d;
+}
+.audio-play-btn:hover { opacity: 0.8; }
+
+.audio-timeline {
+  flex: 1; display: flex; flex-direction: column; gap: 3px;
+}
+
+.audio-progress-track {
+  height: 3px; background: rgba(255,255,255,0.2);
+  border-radius: 4px; cursor: pointer; position: relative;
+}
+.audio-player-wrap.outbound .audio-progress-track {
+  background: rgba(44,59,61,0.2);
+}
+.audio-progress-fill {
+  height: 100%; background: var(--primary-light);
+  border-radius: 4px; transition: width 0.1s linear;
+  pointer-events: none;
+}
+.audio-player-wrap.outbound .audio-progress-fill {
+  background: rgba(44,59,61,0.55);
+}
+
+.audio-time-row {
+  display: flex; justify-content: space-between;
+}
+.audio-time { font-size: 10px; opacity: 0.55; }
+
+.audio-speeds {
+  display: flex; flex-direction: column; gap: 3px; flex-shrink: 0;
+}
+
+.speed-btn {
+  font-size: 10px; font-weight: 700; padding: 2px 5px;
+  border-radius: 5px; border: 1px solid rgba(255,255,255,0.2);
+  background: none; color: var(--text); cursor: pointer;
+  font-family: 'Nunito', sans-serif; transition: background 0.15s;
+  line-height: 1.4;
+}
+.audio-player-wrap.outbound .speed-btn {
+  border-color: rgba(44,59,61,0.25); color: #2c3b3d;
+}
+.speed-btn.active {
+  background: var(--primary); color: #fff; border-color: var(--primary);
+}
+.audio-player-wrap.outbound .speed-btn.active {
+  background: rgba(44,59,61,0.35); border-color: rgba(44,59,61,0.4);
+}
+.speed-btn:hover:not(.active) { background: rgba(255,255,255,0.1); }
 
 /* ─── PENDING FILE ─── */
 .pending-file {
   display: flex; align-items: center; justify-content: space-between;
   padding: 8px 20px; background: rgba(197,205,69,0.12);
   border-top: 1px solid var(--border); font-size: 13px; color: var(--text);
+  gap: 10px;
 }
-.pending-file button {
+.pending-file-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pending-file-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.pending-file-actions button {
   background: none; border: none; cursor: pointer;
   color: var(--text-muted); font-size: 16px; padding: 0 4px;
 }
-.pending-file button:hover { color: var(--text); }
+.pending-file-actions button:hover { color: var(--text); }
+.pending-send-btn {
+  width: 30px; height: 30px; border-radius: 8px !important; border: none !important;
+  background: var(--accent) !important; color: #2c3b3d !important;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: opacity 0.15s;
+}
+.pending-send-btn:hover:not(:disabled) { opacity: 0.85; }
+.pending-send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ─── MEDIA MESSAGES ─── */
+.msg-image {
+  max-width: 260px; max-height: 220px; border-radius: 10px;
+  cursor: zoom-in; display: block; object-fit: cover;
+}
+
+.msg-video {
+  max-width: 260px; border-radius: 10px; display: block;
+  outline: none; background: #000;
+}
+
+.msg-document {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 8px; border-radius: 8px;
+  background: rgba(255,255,255,0.08);
+  color: inherit; text-decoration: none;
+  font-size: 13px; font-weight: 600;
+  max-width: 240px; transition: background 0.15s;
+}
+.msg-document:hover { background: rgba(255,255,255,0.15); }
+.bubble.outbound .msg-document { background: rgba(44,59,61,0.15); }
+.bubble.outbound .msg-document:hover { background: rgba(44,59,61,0.25); }
+.msg-document span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ─── SIDEBAR FOOTER / FAB ─── */
+.sidebar-footer {
+  padding: 12px 16px 18px;
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.new-conv-fab {
+  width: 46px; height: 46px; border-radius: 50%; border: none;
+  background: var(--accent); color: #2c3b3d;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(197,205,69,0.35);
+  transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.new-conv-fab:hover {
+  transform: scale(1.08);
+  background: var(--accent-dark);
+  box-shadow: 0 6px 18px rgba(197,205,69,0.45);
+}
+
+/* ─── MODAL ─── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 300;
+  background: rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(2px);
+}
+
+.modal-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px 28px 24px;
+  width: 320px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+  display: flex; flex-direction: column; gap: 20px;
+}
+
+.modal-title {
+  font-size: 16px; font-weight: 700; color: var(--text);
+}
+
+.modal-form { display: flex; flex-direction: column; gap: 14px; }
+
+.modal-input {
+  border: 1.5px solid var(--border);
+  border-radius: 12px; padding: 11px 16px;
+  font-family: 'Nunito', sans-serif; font-size: 15px;
+  color: var(--text); background: var(--bg);
+  outline: none; transition: border-color 0.2s;
+  letter-spacing: 0.5px;
+}
+.modal-input:focus { border-color: var(--accent); }
+
+.modal-actions {
+  display: flex; gap: 10px; justify-content: flex-end;
+}
+
+.modal-cancel {
+  padding: 9px 18px; border-radius: 10px; border: none;
+  background: rgba(255,255,255,0.07); color: var(--text-muted);
+  font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: background 0.15s;
+}
+.modal-cancel:hover { background: rgba(255,255,255,0.12); }
+
+.modal-confirm {
+  padding: 9px 22px; border-radius: 10px; border: none;
+  background: var(--accent); color: #2c3b3d;
+  font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: background 0.15s, transform 0.1s;
+}
+.modal-confirm:hover { background: var(--accent-dark); transform: scale(1.02); }
 
 /* ─── LIGHT THEME ─── */
 [data-theme="light"] {

@@ -33,16 +33,50 @@ const webhookRoutes: FastifyPluginAsync = async (fastify) => {
           const contactName = contact?.profile?.name ?? contact?.wa_id ?? 'Desconhecido';
 
           for (const msg of value.messages) {
-            if (msg.type !== 'text') continue;
-            upsertMessage({
-              id: msg.id,
-              from: msg.from,
-              contactName,
-              body: msg.text.body,
-              timestamp: Number(msg.timestamp) * 1000,
-              direction: 'inbound',
-            });
-            fastify.log.info({ from: msg.from, body: msg.text.body }, 'Mensagem recebida');
+            if (msg.type === 'text') {
+              upsertMessage({
+                id: msg.id,
+                from: msg.from,
+                contactName,
+                body: msg.text.body,
+                timestamp: Number(msg.timestamp) * 1000,
+                direction: 'inbound',
+              });
+              fastify.log.info({ from: msg.from, body: msg.text.body }, 'Mensagem recebida');
+            } else if (msg.type === 'audio') {
+              upsertMessage({
+                id: msg.id, from: msg.from, contactName,
+                body: '[Áudio]',
+                timestamp: Number(msg.timestamp) * 1000,
+                direction: 'inbound', mediaType: 'audio', mediaId: msg.audio?.id,
+              });
+              fastify.log.info({ from: msg.from, mediaId: msg.audio?.id }, 'Áudio recebido');
+            } else if (msg.type === 'image') {
+              upsertMessage({
+                id: msg.id, from: msg.from, contactName,
+                body: msg.image?.caption || '[Imagem]',
+                timestamp: Number(msg.timestamp) * 1000,
+                direction: 'inbound', mediaType: 'image', mediaId: msg.image?.id,
+              });
+              fastify.log.info({ from: msg.from, mediaId: msg.image?.id }, 'Imagem recebida');
+            } else if (msg.type === 'document') {
+              upsertMessage({
+                id: msg.id, from: msg.from, contactName,
+                body: msg.document?.filename || '[Documento]',
+                timestamp: Number(msg.timestamp) * 1000,
+                direction: 'inbound', mediaType: 'document',
+                mediaId: msg.document?.id, filename: msg.document?.filename,
+              });
+              fastify.log.info({ from: msg.from, mediaId: msg.document?.id }, 'Documento recebido');
+            } else if (msg.type === 'video') {
+              upsertMessage({
+                id: msg.id, from: msg.from, contactName,
+                body: msg.video?.caption || '[Vídeo]',
+                timestamp: Number(msg.timestamp) * 1000,
+                direction: 'inbound', mediaType: 'video', mediaId: msg.video?.id,
+              });
+              fastify.log.info({ from: msg.from, mediaId: msg.video?.id }, 'Vídeo recebido');
+            }
           }
         }
 
